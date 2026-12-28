@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below."
+title: "Infinite quadratic variation of ergodic averages of indicators"
+authors:
+  - given-names: "Ziming"
+    family-names: "Wang"
+    affiliation: "Beijing University of Posts and Telecommunications"
+    orcid: "https://orcid.org/0009-0006-0071-3395"
+url: "https://wzm924.github.io/infinite-quadratic-variation-ergodic-averages-indicators/"
+date-released: 2026-12-28
+preferred-citation:
+  type: unpublished
+  title: "Infinite quadratic variation of ergodic averages of indicators"
+  authors:
+    - given-names: "Ziming"
+      family-names: "Wang"
+      affiliation: "Beijing University of Posts and Telecommunications"
+      orcid: "https://orcid.org/0009-0006-0071-3395"
+  year: 2026
+  doi: "10.5281/zenodo.25710842"
+  url: "https://wzm924.github.io/infinite-quadratic-variation-ergodic-averages-indicators/"
+  notes: "Preprint. 28 Dec 2026"

@@ -1,0 +1,16 @@
+# Infinite quadratic variation of ergodic averages of indicators
+
+> In every invertible aperiodic probability system, generic indicators of prescribed nontrivial measure have infinite quadratic variation almost everywhere for all nonconstant integer-valued polynomial averages.
+
+Ziming Wang · Preprint · 28 Dec 2026
+
+## Paper
+
+- [Paper website](https://wzm924.github.io/infinite-quadratic-variation-ergodic-averages-indicators/)
+- [Full text PDF](https://wzm924.github.io/infinite-quadratic-variation-ergodic-averages-indicators/main.pdf)
+- [LaTeX source](https://wzm924.github.io/infinite-quadratic-variation-ergodic-averages-indicators/main.tex)
+- [BibTeX](https://wzm924.github.io/infinite-quadratic-variation-ergodic-averages-indicators/citation.bib)
+- [Citation file](https://wzm924.github.io/infinite-quadratic-variation-ergodic-averages-indicators/CITATION.cff)
+- [DOI 10.5281/zenodo.25710842](https://doi.org/10.5281/zenodo.25710842)
+- [Research summary](https://wzm924.github.io/infinite-quadratic-variation-ergodic-averages-indicators/paper.md)
+- [Repository](https://github.com/wzm924/infinite-quadratic-variation-ergodic-averages-indicators)

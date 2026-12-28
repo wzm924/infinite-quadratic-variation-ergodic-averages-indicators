@@ -1,0 +1,1025 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,txfonts,indentfirst}
+\usepackage[a4paper,textwidth=15cm,textheight=24.5cm,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{15,57,152}
+\usepackage[hyperfootnotes=false]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,linktoc=all,
+pdftitle={Infinite quadratic variation of ergodic averages of indicators},
+pdfsubject={Polynomial times, diffuse weights and strong ergodicity}}
+\pagestyle{myheadings}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{\bfseries Infinite quadratic variation\\ of ergodic averages of indicators}
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\hypersetup{pdfauthor={Ziming Wang}}
+\markboth{\normalfont\footnotesize\scshape Ziming Wang}
+{\normalfont\footnotesize\scshape Quadratic variation of ergodic averages}
+\begin{document}
+\maketitle
+\vspace{-2.6em}
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{2020 \textit{Mathematics Subject Classification}. Primary 37A30. Secondary 37A15, 37A25, 37A46.
+\newline\textit{Key words and phrases.} Quadratic variation, polynomial ergodic averages, strong ergodicity, amenable group.}
+\endgroup
+
+\begin{abstract}
+In every invertible aperiodic probability system, a generic set of any prescribed measure
+in $(0,1)$ has an indicator whose polynomial ergodic averages have infinite quadratic
+variation almost everywhere. One set works for all nonconstant integer-valued polynomials
+and any prescribed countable family of infinite sets of averaging lengths. This proves
+the strengthening suggested by Krause, Mirek and Tao \cite[Remark~12.3]{KMT}.
+We extend the result to diffuse complex weights on free amenable actions under a
+finite-dimensional representation hypothesis. For ergodic actions on nonatomic spaces,
+we also characterize strong ergodicity by the existence of a mean ergodic sequence
+of finitely supported probabilities giving finite quadratic variation almost everywhere on indicators.
+\end{abstract}
+
+\begingroup
+\small
+\linespread{0.94}\selectfont
+\tableofcontents
+\endgroup
+
+\section{Introduction}
+\subsection{Background and motivation}
+How much can the frequency of visits to a measurable set fluctuate before it settles
+down? Consider a probability preserving invertible transformation $T$ of $(X,\mu)$,
+a nonconstant integer-valued polynomial $P$ and the averages
+$$
+M_N^P f(x)=\frac1N\sum_{n=1}^N f(T^{P(n)}x).
+$$
+By Bourgain's pointwise theorem \cite[Theorems~1 and~2]{Bo}, these averages
+converge almost everywhere for every bounded $f$. To measure fluctuations along an
+infinite set $I\subset\N=\{1,2,\ldots\}$, define
+\begin{equation}\label{vdef}
+V^r(a_n:n\in I)=
+\sup_{\substack{n_0<\cdots<n_l\\ n_i\in I}}
+\left(\sum_{i=1}^l |a_{n_i}-a_{n_{i-1}}|^r\right)^{1/r},\quad 1\le r<\infty.
+\end{equation}
+We use the same homogeneous seminorm on finite lists, with value zero on a singleton.
+For $a_n=M_n^P f(x)$ the partition may depend on $x$. The case $r=1$ gives total
+variation. We study the case $r=2$.
+
+For $P(n)=n^2$, Krause \cite[Theorem~1.7]{Kr} proved $L^2$ unboundedness of
+quadratic variation. Krause, Mirek and Tao \cite[Proposition~12.1]{KMT}
+answered \cite[Conjecture~1]{Kr} in the following form. For every nonconstant
+$P\in\Z[n]$, every infinite $I$ and every $0<p\le\infty$, the $L^p$ norm of
+$V^2(M_N^P f:N\in I)$ can be arbitrarily large with $\|f\|_\infty\le1$,
+allowing the system to vary. Adding a maximal term to \eqref{vdef} changes these
+variations by at most one. Their argument realizes finite martingales on tori
+and uses the dyadic example of Jones and Wang \cite[Proposition~8.1]{JW}.
+
+In \cite[Remark~12.3]{KMT} the authors explain how to fix one system and
+suggest that a single $f\in L^2$ might have infinite quadratic variation almost
+everywhere. The large norms alone do not control the probability of large variation.
+Nevertheless, their construction gives enough information to obtain such an $f$
+by a short argument on a product system. We give the details in
+Section~\ref{sec:product}. Our main question is whether the same divergence can
+be realized by an indicator of prescribed measure in a given system.
+
+A related result of Mondal, Rosenblatt and Wierdl \cite{MRW} gives generic
+$L^1$ functions whose ordinary ergodic averages along a prescribed subsequence
+cross their mean infinitely often in both directions almost everywhere.
+Such crossings can have small amplitudes. For instance $(-1)^n/n$ changes sign
+at each step and has finite quadratic variation by \eqref{perturb} below.
+
+\subsection{Main results}
+Throughout the paper we work with probability preserving actions on standard
+probability spaces. An integer-valued polynomial takes integer values at the integers.
+It has rational coefficients by interpolation.
+We identify sets that agree almost everywhere and give the measure algebra
+the metric $\mu(E\mathbin{\triangle}F)$. For $0<a<1$ let $\mathcal A_a$
+denote its closed subspace of sets of measure $a$. A property is generic if
+it holds on a dense $G_\delta$ set in the specified space.
+
+\begin{theorem}\label{poly}
+Let $T$ be an invertible aperiodic transformation. Fix $0<a<1$ and a
+countable family $\mathcal I$ of infinite subsets of $\N$.
+For generic $E\in\mathcal A_a$, on one set of full measure one has
+\begin{equation}\label{polyvar}
+ V^2\left(\frac1N\sum_{n=1}^N\ind_E(T^{P(n)}x):N\in I\right)=\infty
+\end{equation}
+for all nonconstant integer-valued polynomials $P$ and all $I\in\mathcal I$.
+\end{theorem}
+
+Here aperiodicity means that for every $n\ne0$ the fixed points of $T^n$
+have measure zero. There are only countably many integer-valued polynomials.
+The family $\mathcal I$ must be chosen before the indicator. Every bounded numerical
+sequence admits a subsequence of finite total variation, obtained by approaching a
+cluster point at a geometric rate.
+
+Two restrictions can be seen already for ordinary averages. On a periodic orbit
+the averages differ from the period mean by $O_x(N^{-1})$ and have finite quadratic
+variation by \eqref{perturb}. Also, a set of measure zero or one gives constant
+averages almost everywhere.
+
+We use right actions $x\mapsto xg$ of a countably infinite group $\Gamma$.
+For finitely supported complex weights $\nu$ on $\Gamma$, write
+$$
+          A_\nu f(x)=\sum_{g\in\Gamma}\nu(g) f(xg).
+$$
+Call a sequence of such weights diffuse if
+\begin{equation}\label{diff}
+      \sup_n\nn{\nu_n}_1<\infty,\quad \nn{\nu_n}_2\to0 .
+\end{equation}
+For probabilities the second condition is equivalent to the largest atom
+tending to zero. We use amenability in the F{\o}lner form. Given any finite
+$K\subset\Gamma$ and $\epsilon>0$, there is a finite nonempty $D$ with
+$|gD\mathbin{\triangle}D|<\epsilon |D|$ for every $g\in K$. Essential
+freeness means that almost every point has trivial stabilizer.
+
+\begin{theorem}\label{amen}
+Let $\Gamma$ be amenable and let its action be essentially free.
+Consider a diffuse sequence for which there is a finite-dimensional
+unitary representation $\pi$ of $\Gamma$ with
+\begin{equation}\label{rep}
+        \limsup_n\nn{\sum_g\nu_n(g)\pi(g)}_{\mathrm{op}}>0 .
+\end{equation}
+For each $0<a<1$, generic $E\in\mathcal A_a$ satisfy
+$$
+                 V^2(A_{\nu_n}\ind_E(x):n\ge1)=\infty
+                     \quad\text{for almost every }x .
+$$
+The conclusion holds simultaneously for any prescribed countable family
+of such sequences. More generally, let $\mathcal D$ be a finite measurable partition
+into sets of positive measure, and let $0<a_D<1$ for each cell $D$. The same
+conclusion holds generically in the closed subspace defined by
+$\mu(E\cap D)=a_D\mu(D)$ for every $D$.
+\end{theorem}
+
+For probabilities the trivial representation gives \eqref{rep}. In particular,
+take $\Gamma=\Z$, $xg=T^g x$ and
+$\nu_N=N^{-1}\sum_{n=1}^N\delta_{P(n)}$. Aperiodicity gives essential freeness,
+and $\|\nu_N\|_2^2\le\|\nu_N\|_\infty\le\deg(P)/N$ by the root bound. Enumerate
+each $I$ increasingly and apply Theorem~\ref{amen} to the countably many resulting
+sequences. This proves Theorem~\ref{poly}.
+
+For complex weights cancellation matters. Section~\ref{sec:phase} uses nontrivial
+characters to verify \eqref{rep}. To see why some hypothesis is needed even when
+$\|\nu_n\|_1=1$, consider the Rudin--Shapiro recursion \cite{Ru}
+$$
+p_0=q_0=1,\quad p_{j+1}(z)=p_j(z)+z^{2^j}q_j(z),\quad
+q_{j+1}(z)=p_j(z)-z^{2^j}q_j(z).
+$$
+Disjoint coefficient ranges give signs on $0,\ldots,2^j-1$ in both polynomials,
+and the parallelogram identity gives $|p_j|^2+|q_j|^2=2^{j+1}$ on the unit circle.
+Let $\nu_j$ be the coefficients of $2^{-j}p_j$ on $\Z$. Then
+$\|\nu_j\|_1=1$, $\|\nu_j\|_2=2^{-j/2}$, and the spectral theorem applied to the
+unitary shift gives $\|A_{\nu_j}\|_{2\to2}\le 2^{(1-j)/2}$ on any system.
+Consequently $\sum_j |A_{\nu_j}f|$ belongs to $L^2$ for each $f\in L^2$,
+so even total variation is finite almost everywhere. The same bound for
+$\pi(1)$ shows that \eqref{rep} fails for every finite-dimensional unitary $\pi$.
+
+For an ergodic action, strong ergodicity means that
+$\mu(E_n)(1-\mu(E_n))\to0$ whenever
+$\mu(E_n g\mathbin{\triangle} E_n)\to0$ for every $g\in\Gamma$.
+We call a sequence of finitely supported probabilities mean ergodic if
+$A_{\nu_n} f\to\int f\,d\mu$ in $L^2$ for every $f\in L^2$.
+
+\begin{theorem}\label{strong}
+Let an ergodic action of a countable group on a nonatomic probability
+space be given, and fix $0<a<1$. The following are equivalent.
+\begin{enumerate}
+\item The action is strongly ergodic.
+\item There is a mean ergodic sequence for which every bounded function
+has finite total variation of its averages almost everywhere. The exceptional
+null set may depend on the function.
+\item There is a mean ergodic sequence for which the sets $E\in\mathcal A_a$
+having finite quadratic variation of their averages on a set of positive
+measure form a nonmeager family.
+\end{enumerate}
+If the action is not strongly ergodic, every prescribed countable collection
+of mean ergodic sequences gives infinite quadratic variation almost
+everywhere on a common generic subset of $\mathcal A_a$.
+\end{theorem}
+
+Theorem~\ref{strong} assumes neither freeness nor amenability. Its condition
+on the averages differs from \eqref{diff}. Even ergodic systems may have
+rational eigenvalues on which polynomial averages fail to converge to the
+mean. We prove the divergence assertion more generally when the averages
+have a subsequence converging strongly to a compact operator on $L^2$.
+The proof realizes a reverse martingale within the action. Its later coordinates are
+almost invariant under each previously chosen average, while compactness allows the
+earlier coordinates to be averaged out.
+For other characterizations of strong ergodicity, including asymptotic
+expansion in measure, see Li, Vigolo and Zhang~\cite{LVZ}.
+
+\subsection{Organization}
+Section~\ref{sec:finite} gives two finite probabilistic lemmas.
+Sections~\ref{sec:free} and~\ref{sec:proofstrong} prove the two group
+theorems, using approximate independence and asymptotically invariant sets,
+respectively. Section~\ref{sec:phase} gives a common dense set of phases
+of Hausdorff dimension zero on which quadratic variation diverges.
+
+\subsection{Notation}
+We use the following conventions.
+\begin{itemize}
+\item The symbols $\E$ and $\Prob$ refer to auxiliary probability spaces. We use
+counting measure for sequence norms on a group and normalized Haar measure on
+$\T=\R/\Z$. Write $e(t)=\exp(2\pi i t)$ and $\Pi f=\int f\,d\mu$ as a constant.
+\item If $u,v$ are indexed by $0,\ldots,L$, the triangle inequality gives
+\begin{equation}\label{perturb}
+|V^2(u)-V^2(v)|\le V^2(u-v)
+\le2\left(\sum_{j=0}^L|u_j-v_j|^2\right)^{1/2}.
+\end{equation}
+Indeed every selected endpoint occurs in at most two increments.
+\item We write $A\lesssim_d B$ if $A\le C_dB$ with a constant depending only on
+$d$. Such constants may change from line to line.
+\end{itemize}
+
+\section{Finite averages with large variation}\label{sec:finite}
+\subsection{Reverse martingales}
+
+\begin{lemma}\label{mart}
+Given $H>0$ and $\delta>0$, one can choose $L$ and independent centered
+real Gaussian variables $Z_1,\ldots,Z_L$ of variance $1/L$ so that
+$$
+ \Prob\left\{ V^2\left(e^{-j/(2L)}\sin\left(\sum_{k>j} Z_k\right):
+                     0\le j\le L\right)>H\right\}>1-\delta.
+$$
+The variables inside the variation are the conditional expectations
+of $\sin(\sum_k Z_k)$ given the last $L-j$ variables. The same conclusion
+for the conditional expectations holds with independent finite-valued
+variables in place of the Gaussian variables.
+\end{lemma}
+
+\begin{proof}
+Let $B_t$ be standard Brownian motion on $[0,1]$ and let $W$ be the
+supremum of the sums of squared increments over partitions obtained by
+recursively bisecting intervals, allowing all finite binary trees.
+The supremum is measurable since the trees are countable. Splitting first at $1/2$
+or keeping the entire interval, Brownian scaling and independent increments give
+$$
+ W=\max\{B_1^2,(W_1+W_2)/2\},
+$$
+where $W_1,W_2$ are independent copies of $W$ formed from the two halves.
+Thus $\Prob(W<\infty)$ equals its square. If $W$ were finite almost surely,
+then, by first splitting to depth $n$, it would dominate the mean of $2^n$
+independent copies of $W\wedge b$ for each $b>0$. For any $u<\E(W\wedge b)$, the probability of $\{W<u\}$ is bounded by
+the probability that this mean is below $u$, which tends to zero by the weak law.
+Thus $W\ge\E(W\wedge b)$ almost surely for every positive integer $b$.
+Monotone convergence gives $W\ge\E W$. Under the finiteness assumption this forces
+$\E W<\infty$ and then $W=\E W$ almost surely, contradicting the unbounded support
+of $B_1^2\le W$. Hence $W=\infty$ almost surely.
+
+By scaling the same conclusion holds simultaneously on each interval
+$[0,2^{-k}]$. On one such interval $|B_t|\le1/2$ by continuity at zero.
+There the sine is bi-Lipschitz on the range, and multiplication by
+$e^{-(1-t)/2}$ preserves infinite variation, since the reciprocal has
+bounded variation and the path is bounded. Consequently the variation of
+$e^{-(1-t)/2}\sin B_t$ on full dyadic grids, with the supremum taken over
+all subpartitions, tends to infinity almost
+surely. Take $L$ to be a sufficiently large power of two and number the
+increments in reverse order. This proves the probability estimate.
+The conditional expectation formula follows from the characteristic
+function of the Gaussian law.
+
+For fixed $L$, use symmetric truncations and odd rounding maps on
+finite meshes so that each increment is approximated in $L^2$.
+The rounded variables are centered. Rescaling each to variance $1/L$
+preserves convergence since the rescaling factors tend to one.
+The sum of the $L^1$ errors tends to zero, and so does the $L^1$ error
+in the sine of the sum. Conditioning on the original last variables
+or on their rounded values gives the same result for the rounded function
+by independence. Thus each of the finitely many conditional expectations
+converges in $L^1$, which suffices by \eqref{perturb} and the strict
+probability inequality.
+\end{proof}
+
+\subsection{A single function on a product system}\label{sec:product}
+
+Here is the consequence of the torus construction in \cite[pp.~1090--1092]{KMT}.
+Fix $P$ and $I$ as in Theorem~\ref{poly}. On $\T^L$ realize each finite-valued
+variable of Lemma~\ref{mart} as a step function of one coordinate by cutting
+$[0,1)$ into intervals of the required lengths. Let $f$ be the sine of their sum
+and let $E_j$ integrate out the first $j$ coordinates. Then $(E_j f)_{j=0}^L$
+has the conditional expectation law in the lemma, including the two endpoints.
+
+For any $\varepsilon>0$ we can choose $N_0<\cdots<N_L$ in $I$ and a rotation
+$T x=x+\alpha$ such that
+$$
+\max_{0\le j\le L}\|M_{N_j}^P f-E_j f\|_2<\varepsilon .
+$$
+By $L^2$ contractivity it suffices to approximate $f$ by one trigonometric
+polynomial and obtain arbitrarily small errors on its finitely many characters.
+Choose in the order $N_0,\alpha_1,N_1,\ldots,\alpha_L,N_L$, keeping
+$1,\alpha_1,\ldots,\alpha_j$ rationally independent. When choosing $N_j$, ignore
+the remaining coordinates. A character whose frequency $h$ vanishes on the first
+$j$ coordinates is unchanged. Otherwise the polynomial
+$P(n)\sum_{i\le j}h_i\alpha_i$ has irrational leading coefficient, so its exponential
+mean tends to zero by \eqref{inverse} below. Indeed a fixed positive lower bound
+on a subsequence would force one bounded denominator to recur and make that
+coefficient rational. These limits agree with $E_j$ on each character.
+Each subsequent $\alpha_k$ can be taken so small that the additional error on
+all previously selected finite averages is below a prescribed tolerance divided by
+$L$. This proves the approximation without any continuity assumption on $f$.
+
+Apply Lemma~\ref{mart} with threshold $j2^{3j}+1$ and error $2^{-j-1}$
+for each $j\ge1$. By \eqref{perturb} the $L^2$ error of the finite variation
+is at most $2\sqrt{L+1}\,\varepsilon$. Choosing $\varepsilon$ sufficiently small
+gives a system $X_j$, a function $|f_j|\le1$ and a finite $I_j\subset I$ with
+$$
+\mu_j\{V^2(M_N^P f_j:N\in I_j)>j2^{3j}\}>1-2^{-j}.
+$$
+On the product of these systems consider $f_t=\sum_{j\ge1}2^{-j}t_j f_j$,
+where $t_j$ are independent uniform parameters in $[0,1]$ and $f_j$ reads only
+coordinate $j$. The sum converges uniformly. At a point good for the $j$th test,
+fix the other parameters. If two values of $t_j$ both give variation at most $j$
+on $I_j$, the variation of the difference is at most $2j$. Thus their distance is
+at most $2^{1-2j}$. The joint failure probability is bounded by
+$2^{-j}+2^{1-2j}$. Borel--Cantelli followed by Fubini gives a deterministic $t$
+for which the variation on $I$ is infinite almost everywhere. The function
+$f_t$ is bounded, but this argument chooses its underlying system.
+
+\subsection{An observable of independent labels}
+On a product probability space take independent identically distributed
+labels $(\omega_g)_{g\in\Gamma}$, one per group element. Each label
+may have several independent coordinates. For a real function $F$ of
+finitely many labels let $F_g$ be obtained by replacing every index $h$
+by $gh$. We write $o$ for the identity of $\Gamma$.
+
+\begin{lemma}\label{pattern}
+Under \eqref{diff} and \eqref{rep}, if $\Gamma$ is amenable, then for
+every $H,\delta>0$ there are $n_0<\cdots<n_L$ and a real function $F$
+of finitely many labels such that $|F|\le1$, $\E F=0$ and
+\begin{equation}\label{patternprob}
+ \Prob\left\{V^2\left(\sum_g\nu_{n_j}(g)F_g:0\le j\le L\right)>H\right\}
+                  >1-\delta .
+\end{equation}
+We may require $\max_j\nn{\nu_{n_j}}_2$ to be smaller than any prescribed
+positive number depending on $L$.
+\end{lemma}
+
+\begin{proof}
+Replace the unitary representation by its real orthogonal representation
+$\rho$ on the underlying real space. For some pair of indices $i,j$ we have
+$\limsup_n|\sum_g\nu_n(g)\rho(g)_{ij}|>0$. Indeed, each entry of $\pi(g)$
+is a fixed complex linear combination of the real entries of $\rho(g)$.
+The weighted sums of these entries need not be real.
+Taking $v$ to be the $j$th real unit coordinate vector, we can pass to a
+subsequence by the uniform $\ell^1$ bound so that
+$$
+          b_n=\sum_g\nu_n(g)\rho(g)v\longrightarrow b\ne0 .
+$$
+The vectors $b_n$ may be complex. In a pairing with a real vector we
+extend the Euclidean dot product by linearity. For a uniform real unit vector
+$U$, the event $U\cdot b=0$ has probability zero, also in dimension one.
+Choose $c>0$ with $\Prob(|U\cdot b|<c)<\delta/4$.
+Take $L$ from Lemma~\ref{mart} with threshold $(H+2)/c$ and error
+$\delta/4$. Write $C=\sup_n\|\nu_n\|_1$. Before choosing the indices,
+fix $\eta>0$ so small that $4(L+1)(2C+2)^2\eta^2<\delta/4$.
+We will approximate the reverse martingale at each level in $L^2$ to within
+$(2C+2)\eta$, after multiplication by the same random scalar $U\cdot b$.
+
+For independent scalar standard normal labels $\xi_{k,h}$ define
+$$
+ Z_{k,g}=(L|D_k|)^{-1/2}\sum_{h\in D_k}\xi_{k,gh},
+          \quad 1\le k\le L .
+$$
+Here the $D_k$ are nonempty finite sets to be chosen. In particular
+the $Z_{k,o}$ have the law required by Lemma~\ref{mart}. For any finite
+set of $g$ we can make
+\begin{equation}\label{slow}
+       \nn{Z_{k,g}-Z_{k,o}}_2^2
+         =\frac{|gD_k\mathbin{\triangle}D_k|}{L|D_k|}
+\end{equation}
+as small as desired by the F{\o}lner property.
+
+We choose the lengths and sets in the order
+$n_0,D_1,n_1,\ldots,D_L,n_L$.
+After choosing $n_{k-1}$, choose $D_k$ so that the $L^2$ norm in
+\eqref{slow} is below $\eta/L$ on the supports of all previously
+selected weights. When selecting $n_j$, the sets through $D_j$ are fixed.
+Write
+$$
+       S_j=\sum_{k>j}Z_{k,o},\quad B_{j,g}=\sum_{k\le j}Z_{k,g}.
+$$
+Conditionally on the later coordinates, $\sin(B_{j,g}+S_j)$ has mean
+$e^{-j/(2L)}\sin S_j$. This statement only needs independence of the
+later labels, so their sets can be chosen subsequently.
+
+After subtracting this conditional mean, the quantities at $g,g'$ are conditionally
+independent unless $g'\in g D D^{-1}$, where $D=\{o\}\cup\bigcup_{k\le j}D_k$.
+Consider first an auxiliary uniform unit vector $U$ independent of all
+scalar labels, and condition also on $U$. The difference
+$$
+ \sum_g \nu_{n_j}(g)(U\cdot\rho(g)v)
+      \left(\sin(B_{j,g}+S_j)-e^{-j/(2L)}\sin S_j\right)
+$$
+has conditional second moment at most
+$4|D D^{-1}|\nn{\nu_{n_j}}_2^2$. Indeed, for each $h\in D D^{-1}$,
+Cauchy--Schwarz gives
+$$
+              \sum_g|\nu_{n_j}(g)\nu_{n_j}(gh)|\le\nn{\nu_{n_j}}_2^2.
+$$
+By diffuseness choose $n_j$ to make $4|DD^{-1}|\|\nu_{n_j}\|_2^2<\eta^2$,
+with $\nn{b_{n_j}-b}<\eta$ and any additional smallness of the weight
+norm required in the lemma. The bound holds for every later choice of
+the sets.
+
+It remains to obtain the common vector $U$ by translating a single
+function of labels. Take independent standard real Gaussian vectors $Y_h$
+in the representation space, independent of the scalar labels. For a
+nonempty finite set $D_*$ define
+$$
+   W_g=|D_*|^{-1/2}\sum_{h\in D_*}\rho(h)Y_{gh},
+   \quad U_g=W_g/|W_g|,\quad U=U_o .
+$$
+Define the ratio as any unit vector when the denominator vanishes.
+Each $W_g$ is standard Gaussian. After the change of index $u=gh$,
+$\rho(g)W_g$ and $W_o$ use identical summands on the intersection of
+$gD_*$ and $D_*$. Hence
+$$
+  \E|\rho(g)W_g-W_o|^2
+      =\dim(\rho)\,|gD_*\mathbin{\triangle}D_*|/|D_*|.
+$$
+Choose $D_*$ by the F{\o}lner property on the union of the supports of
+the selected weights. We can ensure $\nn{\rho(g)U_g-U}_2<\eta$ there. Indeed, on $\{|W_o|\ge u\}$ the difference after normalization is
+at most $2|\rho(g)W_g-W_o|/u$, while on the complement it is at most two.
+First take $u$ small using the standard Gaussian law of $W_o$, then take
+$D_*$ sufficiently invariant. The vector
+$U$ is uniform and independent of the scalar labels as required above.
+
+Take $F_g=(U_g\cdot v)\sin(\sum_{k=1}^L Z_{k,g})$. This is a translate
+of $F_o$ and has mean zero. The $L^2$ distance
+between $\sum_g\nu_{n_j}(g)F_g$ and
+$(U\cdot b)e^{-j/(2L)}\sin S_j$ is at most $(2C+2)\eta$.
+The replacements of the unit vectors and the later scalar variables each
+cost at most $C\eta$ by \eqref{slow} and the Lipschitz bound for sine.
+The conditional second moment and the limit of $b_{n_j}$ account for the
+other two errors. By \eqref{perturb}, the choice of $\eta$ bounds the second moment
+of the variation of the errors by $\delta/4$. The choices of $c$ and $L$ now give
+\eqref{patternprob}.
+\end{proof}
+
+\section{Indicators on free actions}\label{sec:free}
+\subsection{A density criterion}
+
+For bounded averaging operators $A_n$ that act continuously on $L^2$, set
+$$
+ \mathcal U(H,\delta)=
+ \bigcup_{L\ge1}
+ \{E\in\mathcal A_a:\mu(V^2(A_n\ind_E:1\le n\le L)>H)>1-\delta\}.
+$$
+These sets are open. Indeed, convergence in the measure algebra gives
+$L^2$ convergence of the indicators and then convergence in measure of any
+finite variation by \eqref{perturb}. The measure of a strict superlevel
+set is lower semicontinuous under this convergence. In fact, given any subsequence we may pass to a further subsequence
+converging almost everywhere and use Fatou's lemma for strict superlevel sets.
+The space is complete since it is a closed subset of $L^1$ under
+$E\mapsto \ind_E$. To prove generic almost everywhere divergence it suffices
+by the Baire category theorem to show density
+of $\mathcal U(H,\delta)$ for each positive integer $H$ and every
+$\delta\in(0,1)$. One takes the intersection for all $H$ and all
+$\delta=1/k$, $k\ge2$. A finite subsequence witnessing a strict
+inequality suffices, since adding indices cannot decrease the variation.
+
+\subsection{Random changes on a small set}
+We prove Theorem~\ref{amen} with the additional option of prescribing
+finitely many local measures. Let $\mathcal D$ be a finite measurable
+partition into sets of positive measure and choose $0<a_D<1$ for each
+$D\in\mathcal D$. Write $a(x)=a_D$ on $D$. We work in the closed
+subspace specified by $\mu(E\cap D)=a_D\mu(D)$ for every $D$.
+The case of a single cell gives the original statement. The density
+criterion above applies without change in this subspace.
+
+Fix $E_0$ in it, a radius $r>0$, a threshold $H\ge1$ and $0<\delta<1$.
+The space is nonatomic since a free action of an infinite group on a
+standard probability space cannot have an atom. Choose
+$0<\lambda<\min(r/2,1)$, set $\gamma=\min_D\min(a_D,1-a_D)/2$,
+and fix $0<\tau<\delta/20$.
+
+First work with independent labels on the group. Let $u_g\in\{0,1\}$
+and $\alpha_g\in[2\gamma,1-2\gamma]$ be arbitrary deterministic data.
+Choose the pattern of Lemma~\ref{pattern} with probability error $\tau$
+and threshold $B>2(H+2)/(\lambda\gamma\tau)$. With $t$ uniform on
+$[0,1]$, independent of the pattern, set
+\begin{equation}\label{change}
+      p_g=(1-\lambda)u_g+\lambda(\alpha_g+t\gamma F_g),\quad
+      U_g=\ind_{\{R_g\le p_g\}},
+\end{equation}
+where the $R_g$ are fresh independent uniform variables on $[0,1]$.
+The probabilities lie in $[0,1]$ and $\Prob(U_g\ne u_g\mid t)\le\lambda$.
+
+On the selected list of indices, the averages of $p_g$ form a vector
+$x+t\lambda\gamma y$, where $x$ is independent of $t$ and
+$y_j=\sum_g\nu_{n_j}(g)F_g$. If $V^2(y)>B$, any two values of $t$
+for which $V^2(x+t\lambda\gamma y)\le H+2$ differ by at most
+$2(H+2)/(\lambda\gamma B)<\tau$, by the triangle inequality.
+The probability of small variation is at most $2\tau$, including
+the failure probability of the pattern. Given
+$t$ and the pattern, the errors $U_g-p_g$ are independent centered
+variables with variance at most one. Hence
+$$
+ \E\sum_{j=0}^L\left|\sum_g\nu_{n_j}(g)(U_g-p_g)\right|^2
+                  \le\sum_{j=0}^L\nn{\nu_{n_j}}_2^2.
+$$
+When selecting the indices in Lemma~\ref{pattern}, impose
+$\|\nu_{n_j}\|_2^2<\tau/(4(L+1))$ for each $j$. Then the right hand side
+is below $\tau/4$. It follows from \eqref{perturb} that
+\begin{equation}\label{anyinput}
+ \Prob\left\{V^2\left(\sum_g\nu_{n_j}(g)U_g:0\le j\le L\right)
+                                                  \le H+1\right\}<3\tau .
+\end{equation}
+The bound is uniform over the original arrays $u$ and $\alpha$.
+
+\subsection{Transferring the finite construction}
+
+We give the finite labeling argument since the measure of the new set
+must be controlled as well. This method is related to the approximation
+of Bernoulli actions by free actions of Ab\'ert and Weiss~\cite{AW}.
+Let $K$ be a finite set containing $o$, all the supports in
+\eqref{anyinput}, and all label indices needed to compute the corresponding
+patterns and the pattern at $o$. Take finite measurable partitions
+$\mathcal P_l$ that refine one another and separate points on a conull
+set. We can take this set invariant since the group is countable.
+For almost every $x$ the points $xk$, $k\in K$, eventually lie in
+distinct atoms by freeness. For almost every $(x,y)$ all $2|K|$ points
+$xk,yk$ eventually lie in distinct atoms as well, by nonatomicity.
+
+Assign independent labels, including the uniform coordinates, to the
+atoms of $\mathcal P_l$. Use one common random $t$ for the whole
+space. At $x$ apply \eqref{change} at the identity to the data
+$\ind_{E_0}(x)$ and $a(x)$, reading the label for $h$ at the atom containing $xh$.
+Denote the resulting measurable set by $E_l$. Evaluating at $xg$ reads
+the original label positions $xgh$, as required by the convention in
+Lemma~\ref{pattern}. For points with distinct atoms the joint law at the
+chosen translates is exactly the one used in \eqref{anyinput}, with
+$u_g=\ind_{E_0}(xg)$ and $\alpha_g=a(xg)$. By integration, the expected measure where
+$V^2(A_{\nu_{n_j}}\ind_{E_l}:0\le j\le L)\le H+1$ is at most
+$3\tau+o(1)$ as $l\to\infty$.
+
+Conditionally on $t$, the expected measure of $E_l\cap D$ tends uniformly
+to $(1-\lambda)\mu(E_0\cap D)+\lambda a_D\mu(D)=a_D\mu(D)$, since
+$\E F=0$. The expected distance from $E_0$ is at most $\lambda+o(1)$.
+All these conditional variances tend uniformly to zero.
+Indeed, in the double integral of the covariance of the two membership
+indicators, or of the two indicators of a change, the integrand vanishes
+on the pairs with distinct atoms and is bounded by one everywhere.
+The exceptional pair measure tends to zero by dominated convergence.
+Fix $\xi>0$. Chebyshev's inequality now shows that the first two requirements
+below hold with probability tending to one since $\lambda<r/2$. By Markov's
+inequality the probability that the last requirement fails is at most
+$(6\tau+o(1))/\delta<1/2$ for large $l$. Thus we can choose a realization with
+$$
+ \begin{aligned}
+ &\sum_{D\in\mathcal D}|\mu(E_l\cap D)-a_D\mu(D)|<\xi,
+ \quad \mu(E_l\mathbin{\triangle}E_0)<r/2,\\
+ &\mu\{V^2(A_{\nu_{n_j}}\ind_{E_l}:0\le j\le L)\le H+1\}<\delta/2.
+\end{aligned}
+$$
+
+Within each cell add or remove a set of the required measure to obtain
+$E$ with all local measures exact. The total change is below $\xi$.
+The $L^1$ norm of the variation of the change in the
+selected averages is at most $2(L+1)C\xi$, with $C=\sup_n\nn{\nu_n}_1$.
+We choose $\xi<r/2$ beforehand so small that this is less than $\delta/2$.
+Then $E\in\mathcal U(H,\delta)$ and $\mu(E\mathbin{\triangle}E_0)<r$.
+This proves density. Countable intersection proves Theorem~\ref{amen},
+including its simultaneous form.
+
+\section{Strong ergodicity and variation}\label{sec:proofstrong}
+\subsection{A summable subsequence}
+
+Suppose the action is strongly ergodic. The first direction can also be obtained from the weak conductance
+and weak Poincar\'e criteria of Andrieu, Lee, Power and Wang \cite{ALPW}.
+We explain the connection and give a direct proof to record precisely the uniformity
+used here.
+
+Fix a symmetric probability $\nu$ giving positive mass to every group
+element, and let $P=(I+A_\nu)/2$, allowing infinite support here. For example, symmetrize any probability
+assigning strictly positive mass to every element.
+The operator $P$ is self-adjoint with spectrum in $[0,1]$. For every measurable $E$,
+$$
+\int_E P\ind_{X\setminus E}\,d\mu
+=\frac14\sum_g\nu(g)\mu(Eg\mathbin{\triangle}E).
+$$
+This follows by invariance of $\mu$ and equality of the measures of the two
+sides of the symmetric difference. If this expression tended to zero on a sequence
+with measures bounded away from zero and one, each symmetric difference would tend
+to zero, contradicting strong ergodicity. This gives a positive weak conductance
+profile, and $P$ stays at the current point with probability at least $1/2$.
+The resulting convergence on functions of bounded oscillation is
+\begin{equation}\label{mix}
+               \nn{P^n-\Pi}_{L^\infty\to L^2}\to0 .
+\end{equation}
+Otherwise, along a subsequence take real $|f_n|\le1$ with
+$h_n=P^n f_n-\Pi f_n$ bounded below in $L^2$ norm. It suffices to take
+real functions by separating the real and imaginary parts. By the spectral
+theorem, writing $U_g h(x)=h(xg)$, we have
+$$
+ \frac14\sum_g\nu(g)\nn{U_g h_n-h_n}_2^2
+ =\langle (I-P)h_n,h_n\rangle
+ \le\sup_{0\le t\le1}(1-t)t^{2n}\to0 .
+$$
+Let $E_{n,t}=\{h_n>t\}$. Integrating the weighted sum of the measures of
+the symmetric differences of $E_{n,t}$ and its translates over
+$-2<t<2$ gives $\sum_g\nu(g)\nn{U_g h_n-h_n}_1=o(1)$. On the other hand,
+$$
+ \int_{-2}^2\mu(E_{n,t})(1-\mu(E_{n,t}))\,dt
+ =\tfrac12\iint |h_n(x)-h_n(y)|\,d\mu(x)\,d\mu(y)
+ \ge\tfrac14\nn{h_n}_2^2 ,
+$$
+since $|h_n|\le2$ and $h_n$ has mean zero. If $\|h_n\|_2\ge c>0$, the set of thresholds with
+$\mu(E_{n,t})(1-\mu(E_{n,t}))\ge c^2/32$ has length at least $c^2/2$,
+using the upper bound $1/4$ on the integrand. On this set choose a threshold
+where the weighted symmetric difference is at most its average there, which
+tends to zero. Full support of $\nu$ then gives asymptotic invariance for each
+$g$, contradicting strong ergodicity. This proves \eqref{mix}.
+
+Choose powers with the norms in \eqref{mix} at most $2^{-j}$. Transfer
+all but a finite part of the support of each corresponding probability
+to the identity, moving mass at most $2^{-j-1}$. For the resulting
+operators $A_j$, we have $\sum_j\nn{A_j-\Pi}_{L^\infty\to L^2}<\infty$.
+They converge strongly to $\Pi$ on $L^2$ by density and contractivity.
+The total variation on bounded $f$ is at most
+$2\sum_j|(A_j-\Pi)f|$, which belongs to $L^2$. This proves
+(i) implies (ii) in Theorem~\ref{strong}, and (ii) implies (iii) by
+the Baire category theorem.
+
+\subsection{Finite labels in a non-strongly ergodic action}
+
+Suppose now that the action is ergodic on a nonatomic space and fails
+to be strongly ergodic. We will use the following version of the asymptotically invariant
+set construction, related to Schmidt's lemma as recorded
+in~\cite{AW}.
+
+\begin{lemma}\label{simulation}
+Let $\mathcal P$ be a finite partition, $D$ a finite subset of the group,
+$K$ a compact operator on $L^2$ and $\eta>0$. For any probability law
+$(p_s)$ on a finite alphabet there is a label $\xi$ with that law,
+independent of $\mathcal P$, such that
+\begin{equation}\label{sim}
+ \begin{aligned}
+ \mu\{x:\xi(xg)\ne\xi(x)\}&<\eta &&(g\in D),\\
+ \nn{K(\ind_B\ind_{\{\xi=s\}})-p_s K\ind_B}_2&<\eta
+                                        &&(B\in\mathcal P,\ \text{all }s).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose asymptotically invariant sets $B_n$ with $\mu(B_n)\to b\in(0,1)$.
+Their indicators converge weakly to $b$ in $L^2$, since any weak limit
+is invariant and its integral is $b$. For each fixed atom $B$, the functions
+$\ind_B(\ind_{B_n}-b)$ therefore tend weakly to zero in $L^2$. Their images
+under $K$ tend strongly to zero, giving the second estimate for the binary
+label $\ind_{B_n}$ and both symbols. Independence can be made exact by adding or
+removing subsets inside each atom to obtain proportion $b$. The total
+changed measure tends to zero, so both errors can be arbitrarily small.
+
+For an arbitrary law, first select a word length $m$ such that
+$\max(b,1-b)^m$ is sufficiently small. Assign binary words of this length
+to the desired symbols in consecutive groups, with each group probability
+differing from its target by at most twice the largest word probability.
+Construct the bits successively, adjoining all earlier bits to the
+partition before selecting the next one. This gives the exact product law.
+If the bit errors are at most $\zeta$, the invariance error for the word
+is at most $m\zeta$. Iterating the second inequality gives error at most
+$m\zeta$ per word, hence at most $2^m m\zeta$ per group. Finally correct
+the probabilities within each original atom. Writing $p'_s$ for the group probabilities and $S$ for the number of symbols,
+we need only move the excesses to the deficits within each atom. The total changed
+mass is $\frac12\sum_s|p_s-p'_s|\le S\max(b,1-b)^m$.
+A change of mass
+$\epsilon$ costs at most $2\epsilon$ in the first estimate and
+$\nn K_{2\to2}\sqrt\epsilon$ for a fixed indicator in the second.
+The difference between group and target probabilities contributes at most
+their difference times $\nn K_{2\to2}$. Taking $\zeta$ small after $m$
+proves the lemma.
+\end{proof}
+
+\subsection{A compact limit suffices for divergence}
+
+\begin{proposition}\label{compact}
+Let an ergodic action on a nonatomic space fail to be strongly ergodic. Fix
+$0<a<1$ and countably many sequences of averages with finitely supported
+probabilities. Suppose each sequence has a subsequence converging strongly
+on $L^2$ to a compact operator, which may depend on the sequence. For generic
+$E\in\mathcal A_a$, every one of these sequences applied to $\ind_E$ has
+infinite quadratic variation on a common conull set.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove density for one sequence. Work on the indicated subsequence
+$(A_n)$ with strong limit $K$, so $K1=1$ and $\nn K_{2\to2}\le1$.
+Fix $E_0\in\mathcal A_a$, a radius $r>0$, a height $H>0$ and an error
+$0<\delta<1$. Choose $0<\lambda<\min(1,r)$ and
+$0<c<\min(a,1-a)/2$. By Lemma~\ref{mart} we can take independent finite
+labels $\xi_1,\ldots,\xi_L$ and a function $\phi$ of these labels with
+values in $[0,1]$ and mean $a$ such that
+\begin{equation}\label{finitephi}
+ \Prob\{V^2(\phi_j:0\le j\le L)>(H+2)/\lambda\}>1-\delta/2,
+ \quad
+ \phi_j=\E(\phi\mid\xi_{j+1},\ldots,\xi_L).
+\end{equation}
+Indeed take
+$\phi=a+c(\sin(\sum \xi_k)-\E\sin(\sum\xi_k))$.
+
+Introduce a further independent finite label $\xi_0=(C,R)$.
+Here $C$ is Bernoulli of parameter $\lambda$, and $R$ is independent of
+$C$ and satisfies $\Prob(R\le t)=t$ for every value of $\phi$.
+Such an $R$ is obtained by rounding a uniform variable up to the next
+member of the finite range augmented by 1. On the product of the original
+space and this finite model set
+$$
+          F=(1-C)\ind_{E_0}+C\ind_{\{R\le\phi\}} .
+$$
+This indicator has mean $a$ and differs from $\ind_{E_0}$ on a set of
+measure at most $\lambda$.
+
+Let $M$ be twice the product of all alphabet sizes. Fix $\eta>0$ with
+$$
+2(L+1)(M^2(L+2)+L)\eta<\delta/2.
+$$
+We now realize the same joint law of the labels and $\ind_{E_0}$ on $X$.
+Apply Lemma~\ref{simulation} successively for $j=0,\ldots,L$, starting
+with the partition generated by $E_0$, and enlarging the partition by
+each new label. After choosing $\xi_j$, choose $n_j>n_{j-1}$ so far
+out that
+$$
+             \nn{(A_{n_j}-K)\ind_B}_2<\eta
+$$
+for every atom of the enlarged partition. There is no previous index
+at $j=0$. In all subsequent applications of the lemma include in $D$ the
+supports of the probabilities already selected. Thus every later label
+changes under any of these group elements on a set of measure below $\eta$.
+This realizes $F$ as $\ind_E$ for some $E\in\mathcal A_a$ at distance
+at most $\lambda$ from $E_0$.
+
+Write $p_i(s)$ for the law of label $\xi_i$. Every current atom at stage $j$ is
+$B=B_{-1}\cap\bigcap_{i=0}^j\{\xi_i=s_i\}$ with $B_{-1}$ equal to $E_0$ or
+its complement. Since the probabilities are at most one, telescoping \eqref{sim}
+from $j$ down to $0$ gives
+$$
+\left\| A_{n_j}\ind_B-
+\left(\prod_{i=0}^j p_i(s_i)\right) K\ind_{B_{-1}}\right\|_2
+\le\eta+(j+1)\eta .
+$$
+For a fixed future word $w$ of length $L-j$, let $F_w$ be $F$ with these
+later labels fixed at $w$. It is a sum of at most $M$ such atom indicators.
+Summing with the product probabilities first averages out $(C,R)$ and then
+$\xi_1,\ldots,\xi_j$. Since $K1=1$, we obtain
+$$
+ \nn{A_{n_j}F_w-
+       \left((1-\lambda)K\ind_{E_0}+\lambda\phi_j(w)\right)}_2
+                         \le M(j+2)\eta .
+$$
+Substituting
+the actual future word at $x$ costs at most a further factor $M$ in
+$L^1$, by summing the errors over possible words. Replacing the future
+word at $x$ by that at $xg$ inside the average costs at most $L\eta$ in
+$L^1$ by the first estimate of \eqref{sim} and the unit mass of the
+weights. Consequently
+$$
+ \nn{A_{n_j}\ind_E-
+          (1-\lambda)K\ind_{E_0}-\lambda\phi_j}_1
+                           \le (M^2(L+2)+L)\eta .
+$$
+The term $(1-\lambda)K\ind_{E_0}$ is independent of $j$.
+By \eqref{perturb} the $L^1$ norm of the variation of the errors is
+at most twice the sum of these bounds, below $\delta/2$ by our choice of $\eta$. The variation of the errors
+is at most one except on a set of measure below $\delta/2$. By \eqref{finitephi}
+and the exact label law, the variation of the model exceeds $H+2$ except on
+another set of measure below $\delta/2$. This proves density. The countable
+intersection argument of Section~\ref{sec:free} proves the proposition.
+\end{proof}
+
+A mean ergodic sequence has rank-one limit $\Pi$. Under failure of strong
+ergodicity, Proposition~\ref{compact} makes the family in (iii) a subset
+of the complement of a dense $G_\delta$, hence meager. This proves (iii)
+implies (i) and finishes Theorem~\ref{strong}.
+
+\section{Exceptional phases}\label{sec:phase}
+\subsection{A common set of phases}
+
+Let $P,Q$ be nonconstant integer-valued polynomials and write
+\begin{equation}\label{phase}
+        M_N^\theta f(x)=\frac1N\sum_{n=1}^N
+                        e(\theta Q(n))f(T^{P(n)}x),\quad\theta\in\T .
+\end{equation}
+Here and below the dependence on $P,Q$ is suppressed. When several phases are
+considered simultaneously, we fix a measurable representative of the indicator.
+Changing it on a null set can affect only a null set of orbits.
+
+\begin{theorem}\label{phasevar}
+In Theorem~\ref{poly} assume $\mathcal I$ is nonempty. For generic
+$E\in\mathcal A_a$ there are a conull set $X_0$ and a dense $G_\delta$
+set $\Theta\subset\T$ of Hausdorff dimension zero such that
+$$
+        V^2(M_N^\theta\ind_E(x):N\in I)=\infty
+$$
+for every $(x,\theta)\in X_0\times\Theta$, every $P,Q$ as above and every
+$I\in\mathcal I$. For each fixed $x\in X_0$, the union of all the
+corresponding sets of phases of infinite quadratic variation has
+Hausdorff dimension zero.
+\end{theorem}
+
+First we construct the product set, leaving the upper bound on dimension
+to the next subsection. Fix $P,Q$ and choose a prime $l>\deg P$ avoiding
+all denominators of their coefficients and the numerator of the leading
+coefficient of $P$. For any $\theta=a/l$ there is a $b$ modulo $l$ for
+which
+\begin{equation}\label{gauss}
+          \frac1l\sum_{n=1}^l e((aQ(n)+bP(n))/l)\ne0 .
+\end{equation}
+Indeed, each nonempty fiber of $P$ modulo $l$ has fewer than $l$ elements.
+A sum of a positive number of $l$th roots of unity with fewer than $l$
+terms cannot vanish. Otherwise the polynomial of their multiplicities
+would be divisible by $1+z+\cdots+z^{l-1}$, forcing its value at one
+to be divisible by $l$. Sum first on the fibers and apply finite Fourier
+inversion to get \eqref{gauss}. Both polynomial sequences are periodic
+modulo $l$ since their denominators are invertible there.
+
+For the weights $\nu_N(t)=N^{-1}\sum_{n\le N,\ P(n)=t}e(\theta Q(n))$,
+the $\ell^1$ norm is at most one and the largest atom has modulus at most
+$\deg(P)/N$. The representation $t\mapsto e(bt/l)$ gives \eqref{rep}
+along every $I$, by \eqref{gauss}. Such phases are dense. Apply
+Theorem~\ref{amen} to these countably many phases, polynomials and
+sets of lengths. Fix an indicator in the resulting generic class.
+
+For the moment keep one triple $P,Q,I$ and enumerate its dense phases
+as $\theta_i$, $i\ge1$. For each $m,i\ge1$ choose a finite initial segment
+of $I$ on which variation at $\theta_i$ exceeds $m+1$ except on a set
+of measure below $2^{-m-i}$. By \eqref{perturb} and boundedness of the
+indicator, the finite variation has a Lipschitz constant in $\theta$
+independent of $x$. Thus there is an open arc $U_{m,i}$ about $\theta_i$
+on which the same good points have variation larger than $m$.
+By Borel--Cantelli, on a conull set all but finitely many pairs $(m,i)$
+are good. Hence at every such point divergence holds simultaneously on
+$$
+                     \bigcap_m\bigcup_i U_{m,i}.
+$$
+This set is a dense $G_\delta$. Intersecting both the conull sets and
+the dense $G_\delta$ sets over the countably many triples gives the
+desired common sets.
+
+\subsection{An upper bound independent of the dynamics}
+
+The dimension estimate uses the large values of polynomial exponential sums.
+For the corresponding problem with a full vector of coefficients, see
+Chen and Shparlinski \cite{CS}. Here there is a single phase parameter and
+the coefficients of the sum can be arbitrary bounded numbers. We give a
+self-contained argument, beginning with the approximation fact used also in
+Section~\ref{sec:product}.
+
+\begin{lemma}\label{weyl}
+Let $R$ be a real polynomial of degree $d\ge1$ with leading
+coefficient $\alpha$. If
+$$
+            \left|N^{-1}\sum_{n=1}^N e(R(n))\right|>\eta,
+                            \quad 0<\eta<1/2 ,
+$$
+then there is a positive integer $q$ with
+\begin{equation}\label{inverse}
+          q\le C_d\eta^{-C_d},\quad
+           \nn{q\alpha}_{\T}\le C_d\eta^{-C_d}N^{-d},
+\end{equation}
+where the norm denotes distance to the nearest integer.
+
+\end{lemma}
+
+\begin{proof}
+First note that if at least $\delta N$ integers
+$1\le h\le N$ satisfy $\nn{h\beta}_{\T}\le u$ with $u\le\delta/100$
+and $N\ge100\delta^{-2}$, then some $1\le v\le2/\delta$ satisfies
+$\nn{v\beta}_{\T}\le 8vu/(\delta N)$. Take a closest pair of these
+integers and use their difference $v$. Since
+$(\delta N-1)v\le N-1$ we have $v\le2/\delta$. Write $\tau=\nn{v\beta}_{\T}
+\le2u$, assuming $\tau>0$. In each residue class modulo $v$ of length
+$L$ we have a progression of step $\tau$ up to sign, with at most
+$(L\tau+2)(2u/\tau+1)$ points within $u$ of an integer. Summing gives
+$\delta N\le4uN+4vu/\tau+2v$, as needed.
+
+The geometric series proves \eqref{inverse} for $d=1$. For higher
+degrees, expanding the squared modulus gives at least $c\eta^2N$ shifts
+$0<h<N$ for which
+$$
+       \left|\sum_{n=1}^{N-h} e(R(n+h)-R(n))\right|\ge c\eta^2N .
+$$
+Indeed the sum of the moduli over positive shifts is at least
+$(\eta^2 N^2-N)/2$, and each term is at most $N$. Here we may assume
+$N$ exceeds any fixed power of $1/\eta$ required in this induction step,
+with a constant depending on $d$. Smaller $N$ are covered by $q=1$
+after enlarging $C_d$. Each selected shift satisfies $N-h\ge c\eta^2 N$.
+Apply induction to the differences and retain a common denominator
+$q_0$ by pigeonholing. We obtain at least $\delta N$ shifts with
+$\nn{h q_0 d\alpha}_{\T}\le u$, where $q_0,\delta^{-1}$ and
+$uN^{d-1}$ are bounded by fixed powers of $1/\eta$ times constants
+depending only on $d$. Our size assumption on $N$ allows the preceding
+observation. With $\beta=q_0d\alpha$ the observation gives $q=vq_0d$
+and $\|q\alpha\|_\T\le8vu/(\delta N)$. This proves \eqref{inverse}.
+\end{proof}
+
+Write $d=\deg Q$ and denote its leading coefficient by $a_d\ne0$.
+By \eqref{inverse}, for $0<\eta<1/2$ the set of $\theta$ with
+$|N^{-1}\sum_{n\le N}e(\theta Q(n))|>\eta$ has measure at most
+$C_Q\eta^{-C_Q}N^{-d}$. Indeed for each possible $q$ one solves
+$\nn{q a_d\theta}_{\T}\le C_d\eta^{-C_d}N^{-d}$ on $[0,1)$. With $u=C_d\eta^{-C_d}N^{-d}$,
+the measure for a given $q$ is at most $C(1+|a_d|^{-1})u$ by counting
+the integers in the image interval enlarged by $u$ at both ends when
+$u<1/2$. For larger $u$ the trivial bound suffices. Sum over $q$. Integrating the level set estimate with a sufficiently
+large even moment and expanding that moment gives, for any $|c_n|\le1$,
+\begin{equation}\label{moment}
+ \int_{\T}\left|\frac1N\sum_{n\le N} c_n e(\theta Q(n))\right|^{2s}
+    d\theta
+ \le \int_{\T}\left|\frac1N\sum_{n\le N}e(\theta Q(n))\right|^{2s}
+    d\theta\lesssim_Q N^{-d}.
+\end{equation}
+Indeed $Q(n)$ is integral, so only equal sums of $s$ frequencies on each
+side survive the expansion, and each coefficient product has modulus
+at most one. Take $2s>C_Q$, using the level at $1/4$ for larger values.
+
+Fix $x$, take $c_n=\ind_E(T^{P(n)}x)$ and let $D=2^j$. For
+$D\le N\le2D$ the means change by at most $2/D$ in a single step and
+have derivative in $\theta$ bounded by $C_QD^d$. Set $u=D^{-\epsilon}$
+with $0<\epsilon<1$. A grid in $N$ of at most $C/u$ points therefore
+detects every value of modulus larger than $u$ with threshold $u/2$.
+For each grid point subdivide $\T$ into intervals of lengths comparable
+to $c_Q u D^{-d}$, with $c_Q$ small enough that a hit at $u/2$ forces
+modulus at least $u/4$ throughout the interval. By \eqref{moment} at
+most $C_Q u^{-2s-1}$ intervals are hit for each grid point.
+The limsup over $j$ thus has Hausdorff dimension at most
+$(2s+2)\epsilon/(d+\epsilon)$, since for larger $\sigma$ the sum of the
+$\sigma$th powers of the diameters is bounded by a constant times
+$\sum_{j\ge1} 2^{j((2s+2)\epsilon-\sigma(d+\epsilon))}<\infty$. Intersecting these limsup sets over $\epsilon=1/k$, $k\ge2$,
+gives a set of dimension zero. Outside it the means have modulus
+$O_\theta(N^{-\epsilon})$ for some $\epsilon>0$.
+
+This decay implies finite variation of every order $r>1$. Inside a dyadic
+block the sum of $r$th powers of increments for any partition is at most
+the total variation on the block, bounded by two, times
+$O_{\theta,r}(D^{-(r-1)\epsilon})$. For jumps between blocks charge
+the two endpoint values to their respective blocks, each block receiving
+at most two charges. Both bounds are summable over dyadic $D$. Countable
+union over $P,Q,I$ preserves dimension zero. This proves the last
+assertion of Theorem~\ref{phasevar} and, by fixing any $x\in X_0$, the
+dimension bound for the common set $\Theta$.
+
+In particular, infinite quadratic variation here is consistent with
+convergence of the averages. At a rational phase the weight is periodic,
+so almost everywhere convergence follows by splitting into residue
+classes and applying the polynomial pointwise theorem~\cite[Theorem~1]{Bo}.
+Indeed, if $D$ is a common denominator for $P,Q$ and $\theta$ has denominator
+$b$, the step $bD$ makes $Q(n+bD)-Q(n)$ a multiple of $b$. For each
+residue $t$, the polynomial $P(t+bDm)$ has integer coefficients in $m$
+by the binomial formula and the integrality of $P(t)$.
+
+\medskip
+\noindent\textbf{AI disclosure.} Codex assisted in developing, checking and writing
+the arguments in this research draft. The author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{AW} M. Ab\'ert and B. Weiss, Bernoulli actions are weakly contained in any free
+action, Ergodic Theory Dynam. Systems \textbf{33} (2013), no. 2, 323--333.
+\vspace{-0.3cm}
+\bibitem{ALPW} C. Andrieu, A. Lee, S. Power and A.~Q. Wang, Weak Poincar\'e inequalities for
+Markov chains: Theory and applications, Ann. Appl. Probab. \textbf{36} (2026), no. 1, 46--107.
+\vspace{-0.3cm}
+\bibitem{Bo} J. Bourgain, Pointwise ergodic theorems for arithmetic sets,
+Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{69} (1989), 5--45.
+\vspace{-0.3cm}
+\bibitem{CS} C. Chen and I.~E. Shparlinski, Hausdorff dimension of the large values of
+Weyl sums, J. Number Theory \textbf{214} (2020), 27--37.
+\vspace{-0.3cm}
+\bibitem{JW} R.~L. Jones and G. Wang, Variation inequalities for the Fej\'er and
+Poisson kernels, Trans. Amer. Math. Soc. \textbf{356} (2004), no. 11, 4493--4518.
+\vspace{-0.3cm}
+\bibitem{Kr} B. Krause, Polynomial ergodic averages converge rapidly: Variations
+on a theorem of Bourgain, arXiv: 1402.1803v1 (2014).
+\vspace{-0.3cm}
+\bibitem{KMT} B. Krause, M. Mirek and T. Tao, Pointwise ergodic theorems for
+non-conventional bilinear polynomial averages, Ann. of Math. (2) \textbf{195}
+(2022), no. 3, 997--1109.
+\vspace{-0.3cm}
+\bibitem{LVZ} K. Li, F. Vigolo and J. Zhang, Asymptotic expansion in measure and
+strong ergodicity, J. Topol. Anal. \textbf{15} (2023), no. 2, 361--399.
+\vspace{-0.3cm}
+\bibitem{MRW} S. Mondal, J. Rosenblatt and M. Wierdl, Fluctuation of ergodic averages
+and other stochastic processes, Trans. Amer. Math. Soc. \textbf{378} (2025), no. 9, 6453--6484.
+\vspace{-0.3cm}
+\bibitem{Ru} W. Rudin, Some theorems on Fourier coefficients,
+Proc. Amer. Math. Soc. \textbf{10} (1959), 855--859.
+\end{thebibliography}
+\end{document}
